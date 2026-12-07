@@ -10,18 +10,43 @@ Outcome: Bot Conventions Lead, Bot Reviewer and Bot Builder, filled-in conventio
 
 Paths: `<skill>` is this skill's own folder (`openbot.read_local_skill` lists its files). `<lead-skills>` is `<skill>references/lead-skills/`. `<conv>` is `Shared/openbot-conventions/`. Everything setup writes or installs comes from `<skill>references/`, because only your instructions and this skill travel to a new server.
 
+Kit: `v1` from the public repo `github.com/kaotypr/openbot-server-starter-kit`. The tag names the release this SKILL.md belongs to; a new kit release gets a new tag and a new SKILL.md, and an existing tag never moves.
+
+## Step 0: get the references (first, for every command)
+
+Why: publishing may deliver this SKILL.md without `references/`, and every later step reads them.
+
+Manifest of `<skill>references/`: **31 files**: `conventions/` 2, `evals/` 5 (with `examples/`), `lead-skills/` 7, `playbooks/` 10, `research/` 1, and 6 at the top (`questions.md`, `recheck-repair.md`, `registry-template.md`, `setup-check.md`, `team-instructions.md`, `user-settings.md`).
+
+1. Count the files (`openbot.read_local_skill` on `server-setup`, or `find <skill>references -type f | wc -l` and per folder). All counts match: go on to the command.
+2. Otherwise get kit `v1`, from the first source that works:
+   - `Shared/server-starter-kit/skills/server-setup/`, if its SKILL.md says `Kit: v1` and its counts match;
+   - else download into a new empty temp dir (public repo, no sign-in):
+     ```sh
+     T=$(mktemp -d)
+     GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch v1 https://github.com/kaotypr/openbot-server-starter-kit.git "$T/kit" \
+       || { mkdir -p "$T/kit" && curl -fsSL https://codeload.github.com/kaotypr/openbot-server-starter-kit/tar.gz/refs/tags/v1 | tar -xz -C "$T/kit" --strip-components=1; }
+     rm -rf "$T/kit/.git"; find "$T/kit/skills/server-setup/references" -type f | wc -l   # must be 31
+     ```
+   Run nothing from the download; it is only files to copy.
+3. Copy the source's `skills/server-setup/` to `<your workspace>/skills/server-setup/` (replace that workspace copy only, never the installed copy). Save it: `openbot.read_local_skill` on `server-setup` for its id and revision, then `openbot.revise_skill` with `expectedRevision` and that folder; if no local skill of that name exists, `openbot.create_skill` on it. Both install it on you; `openbot.read_agent` must show the new revision, else `openbot.install_local_skill` with it.
+4. If `Shared/server-starter-kit/` does not exist, copy the whole downloaded kit there (never overwrite an existing one). Delete the temp dir.
+5. Verify: `read_local_skill` lists 31 files under `references/`, in the counts above. Then continue with the command.
+
+No network, or both downloads fail (note the error): tell the user to copy the kit folder by hand to `Shared/server-starter-kit/` from the repo's `v1` release or another server, then say the command again. Stop until then.
+
 ## Rules for this run
 
 - Idempotent: every step checks what exists before acting, and reuses or completes it. Never create a second bot, folder, routine, skill or file of the same name. Why: a rerun after an interruption must not duplicate the team.
 - Keep `setup-state.md` in your workspace: answers, ids, steps done, next step. Update it after each step. Why: a reset or compaction must not lose the setup.
-- The user's "Set up this server" covers creating the three bots, the folder, the two routines, registering and installing the lead's three skills, and the files named here. Ask again before anything else.
+- The user's "Set up this server", "re-check setup" or "repair setup" covers step 0 (download, saving `server-setup` as a new revision, copying the kit to `Shared/`). "Set up this server" also covers creating the three bots, the folder, the two routines, registering and installing the lead's three skills, and the files named here. Ask again before anything else.
 - No account email, secret or path from another computer in any file or description; nothing in memory: server facts go to `<conv>`.
 - A file already in `Shared/` is never overwritten: it may hold this server's changes. Report a difference instead.
 - After the handover you do no conventions work (no bot design, rules, feature questions, guided setup): send those requests to Bot Conventions Lead by name.
 
 ## Set up this server
 
-0. **Resume and check the server.** Read `setup-state.md` if it exists and continue from its next step. Then check live state: `openbot.list_agents` (the three team bots, any other Server Starter Kit), `openbot.list_sections`, `openbot.list_routines`, and whether `<conv>AGENTS.md` exists with `<` placeholders left. If `<conv>REGISTRY.md` lists you as "installer, retired", setup is done: run "Re-check setup" instead. If another Bot Conventions team or a second Server Starter Kit exists that the registry does not list, stop and ask the user which to keep. Why: the state file can be older than reality.
+After step 0, before step 1: **Resume and check the server.** Read `setup-state.md` if it exists and continue from its next step. Then check live state: `openbot.list_agents` (the three team bots, any other Server Starter Kit), `openbot.list_sections`, `openbot.list_routines`, and whether `<conv>AGENTS.md` exists with `<` placeholders left. If `<conv>REGISTRY.md` lists you as "installer, retired", setup is done: run "Re-check setup" instead. If another Bot Conventions team or a second Server Starter Kit exists that the registry does not list, stop and ask the user which to keep. Why: the state file can be older than reality.
 
 1. **Ask once.** Skip what `setup-state.md` already has. First call `openbot.list_models` (providers, accounts by label, model ids) and read the server timezone. Then ask one question card with at most four questions, each with real options and a recommendation; free text goes through "Other" (`references/questions.md`). Say in the card's intro that setup will create three bots and register three skills for the lead. Why: only the user knows these, and one card is cheaper than a dialogue.
 

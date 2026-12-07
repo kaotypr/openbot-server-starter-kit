@@ -8,7 +8,7 @@ Server Starter Kit is a published bot: the installer. It carries everything it n
 2. **Add the published Server Starter Kit bot** to the new server.
 3. **Set its runtime** in its agent settings: the account and top-tier model you want for the Bot Conventions team, effort medium, no backups (or same account, ask first), no MCP apps. Setup gives the three new bots the accounts and models you choose in its question card.
 4. **Turn on Agent starts new chats** (agent settings > Advanced). Without it the bot cannot reset its chat.
-5. **Check its skill.** In its chat, ask "Which skills do you have?" It should list `server-setup` only (the lead's skills are inside it). If it is missing, use the fallback below for the skill only.
+5. **Check its skill.** In its chat, ask "Which skills do you have?" It should list `server-setup` only (the lead's skills are inside it). If the skill came without its `references/` files, that is fine: step 0 of the skill downloads them from the public kit repo (release `v1`, no sign-in) and saves them as a new revision of the skill. Use the fallback below only if the skill itself is missing, or if the bot reports it cannot download (no network).
 6. **Say "Set up this server."** Answer its one question card (your name, timezone, scopes, accounts and models, backups, optional commit identity, drift-check time).
 7. **Do the user-only settings** it lists (as setting cards), then say "done".
 
@@ -21,9 +21,9 @@ After setup:
 
 ## Fallback: create it by hand
 
-Use this only if publishing did not carry the bot or its skill.
+Use this only if publishing did not carry the bot or its `server-setup` skill, or the server cannot reach github.com.
 
-1. Copy this kit folder to `Shared/server-starter-kit/` on the new server.
+1. Copy this kit folder to `Shared/server-starter-kit/` on the new server: from another server, or from release `v1` of https://github.com/kaotypr/openbot-server-starter-kit ("Source code" archive, or `git clone --depth 1 --branch v1`).
 2. Create a bot named **Server Starter Kit** (exact name) with the title and description in `skills/server-setup/references/team-instructions.md` (section "Server Starter Kit (the installer)"), then do steps 3–4 above.
 3. In its chat, say: **"Register the server-setup skill from Shared/server-starter-kit/skills/."** It copies the folder into its own workspace and calls `openbot.create_skill` on the copy; OpenBot registers local skills only from the calling bot's workspace and only when the user asks. If a skill of that name already exists (`openbot.list_local_skills`), it installs that one instead of making a duplicate. The lead's skills are registered later, during setup.
 4. Continue with steps 6–7 above.
