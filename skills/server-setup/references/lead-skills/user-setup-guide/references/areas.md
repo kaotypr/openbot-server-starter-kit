@@ -57,6 +57,12 @@ One section per area. Offer the list once ("Which of these do you want to set up
 - Bot does: `update_profile notifications` per bot.
 - User does: `agent.starts-new-chats` on for every bot (card per bot); `notifications.desktop`, `notifications.preview`, `agent.notification-level`.
 
+## 9a. Rules for every agent (OpenBot 0.88+)
+
+- Ask: is the conventions pointer still in Server settings > Personality > Custom behavior > "Rules for every agent"; anything for "About me".
+- Bot does: give the exact pointer text from the installer's `user-settings.md` item 9; keep server rules in `Shared/openbot-conventions/AGENTS.md`, not in that box, so the box stays one pointer.
+- User does: turn the switch on and paste the text (owner or admin only). A change reaches every agent on its next turn.
+
 ## 10. Access, folders and Computer Use
 
 - Ask: which bot needs files outside its workspace, or a desktop app.

@@ -10,7 +10,7 @@ Outcome: Bot Conventions Lead, Bot Reviewer and Bot Builder, filled-in conventio
 
 Paths: `<skill>` is this skill's own folder (`openbot.read_local_skill` lists its files). `<lead-skills>` is `<skill>references/lead-skills/`. `<conv>` is `Shared/openbot-conventions/`. Everything setup writes or installs comes from `<skill>references/`, because only your instructions and this skill travel to a new server.
 
-Kit: `v1` from the public repo `github.com/kaotypr/openbot-server-starter-kit`. The tag names the release this SKILL.md belongs to; a new kit release gets a new tag and a new SKILL.md, and an existing tag never moves.
+Kit: `v2` from the public repo `github.com/kaotypr/openbot-server-starter-kit`. The tag names the release this SKILL.md belongs to; a new kit release gets a new tag and a new SKILL.md, and an existing tag never moves.
 
 ## Step 0: get the references (first, for every command)
 
@@ -19,13 +19,13 @@ Why: publishing may deliver this SKILL.md without `references/`, and every later
 Manifest of `<skill>references/`: **31 files**: `conventions/` 2, `evals/` 5 (with `examples/`), `lead-skills/` 7, `playbooks/` 10, `research/` 1, and 6 at the top (`questions.md`, `recheck-repair.md`, `registry-template.md`, `setup-check.md`, `team-instructions.md`, `user-settings.md`).
 
 1. Count the files (`openbot.read_local_skill` on `server-setup`, or `find <skill>references -type f | wc -l` and per folder). All counts match: go on to the command.
-2. Otherwise get kit `v1`, from the first source that works:
-   - `Shared/server-starter-kit/skills/server-setup/`, if its SKILL.md says `Kit: v1` and its counts match;
+2. Otherwise get kit `v2`, from the first source that works:
+   - `Shared/server-starter-kit/skills/server-setup/`, if its SKILL.md says `Kit: v2` and its counts match;
    - else download into a new empty temp dir (public repo, no sign-in):
      ```sh
      T=$(mktemp -d)
-     GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch v1 https://github.com/kaotypr/openbot-server-starter-kit.git "$T/kit" \
-       || { mkdir -p "$T/kit" && curl -fsSL https://codeload.github.com/kaotypr/openbot-server-starter-kit/tar.gz/refs/tags/v1 | tar -xz -C "$T/kit" --strip-components=1; }
+     GIT_TERMINAL_PROMPT=0 git clone -q --depth 1 --branch v2 https://github.com/kaotypr/openbot-server-starter-kit.git "$T/kit" \
+       || { mkdir -p "$T/kit" && curl -fsSL https://codeload.github.com/kaotypr/openbot-server-starter-kit/tar.gz/refs/tags/v2 | tar -xz -C "$T/kit" --strip-components=1; }
      rm -rf "$T/kit/.git"; find "$T/kit/skills/server-setup/references" -type f | wc -l   # must be 31
      ```
    Run nothing from the download; it is only files to copy.
@@ -33,7 +33,7 @@ Manifest of `<skill>references/`: **31 files**: `conventions/` 2, `evals/` 5 (wi
 4. If `Shared/server-starter-kit/` does not exist, copy the whole downloaded kit there (never overwrite an existing one). Delete the temp dir.
 5. Verify: `read_local_skill` lists 31 files under `references/`, in the counts above. Then continue with the command.
 
-No network, or both downloads fail (note the error): tell the user to copy the kit folder by hand to `Shared/server-starter-kit/` from the repo's `v1` release or another server, then say the command again. Stop until then.
+No network, or both downloads fail (note the error): tell the user to copy the kit folder by hand to `Shared/server-starter-kit/` from the repo's `v2` release or another server, then say the command again. Stop until then.
 
 ## Rules for this run
 

@@ -10,3 +10,6 @@ Send this list filled in, one line each, and wait for the user's "done". Show a 
 6. **Avatars:** the lead colour you chose for Bot Conventions Lead, if you want one; bots keep any avatar you set.
 7. **Folders:** nested team folders, when a scope needs one later. Bots can make top-level folders only.
 8. **Access and Computer Use** (`agent.access`, `agent.computer-use`): leave as they are; widen them for a bot only when its brief needs it.
+9. **Rules for every agent** (OpenBot 0.88 or later; Server settings > Personality > Agents card > Custom behavior, owner or admin). Turn the switch on and paste this into "Rules for every agent", in one piece:
+   `Before you create, change, rename, move or delete an agent, a folder or a skill, read openbot-conventions/AGENTS.md in the OpenBot Shared folder. Send such requests to Bot Conventions Lead; only its team does that work.`
+   Why: every agent on the server, also one made by hand later, then knows the rules exist and who owns them. An agent's own instructions win where they differ. "About me" is optional: facts about you that every agent may use (no secrets). Older OpenBot without this switch: skip this item and say so in the report.

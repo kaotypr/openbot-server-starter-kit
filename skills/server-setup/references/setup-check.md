@@ -8,6 +8,7 @@ Server Starter Kit sends this to Bot Reviewer after the handover, with the read-
 - [ ] Each description starts with `You are <exact name>`, has the reset line, and is under 2,000 characters. Bot Reviewer and Bot Builder name Bot Conventions Lead with its id; the lead names both with their ids; Server Starter Kit's description holds no ids or server facts and says it only re-checks or repairs setup.
 - [ ] The connected providers match the user's choice, or the user has recorded a decision about each extra one.
 - [ ] The user has confirmed Agent starts new chats (`agent.starts-new-chats`) on for all four bots, and MCP apps none.
+- [ ] The user has confirmed "Rules for every agent" is on with the conventions pointer (`user-settings.md` item 9), or the report says this OpenBot has no such switch.
 - [ ] `Shared/openbot-conventions/AGENTS.md` and `CHANGELOG.md` have no lowercase `<placeholder>` left; `FEATURES.md` exists; AGENTS.md names Bot Conventions Lead as owner and Server Starter Kit as the installer with no team role.
 - [ ] `features-inventory.md` exists, dated in this setup, written by Bot Conventions Lead, with a version (or "unknown"), a tool list and a settings list.
 - [ ] `REGISTRY.md` lists the four bots with ids matching `openbot.list_agents`, Server Starter Kit as "installer, retired".
