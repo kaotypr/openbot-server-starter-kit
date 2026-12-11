@@ -23,11 +23,11 @@ Nothing here belongs to a particular person, company or server. Server-specific 
 ## How to use it
 
 - **Usual:** add the published Server Starter Kit bot on the new server and say "Set up this server" (`bootstrap.md`). If its skill arrived without `references/`, it fetches them itself.
-- **By hand (no network, or no published bot):** download the release (`git clone --depth 1 --branch v2 https://github.com/kaotypr/openbot-server-starter-kit.git`, or the "Source code" archive of release `v2`), copy the folder to `Shared/server-starter-kit/` and follow the fallback in `bootstrap.md`.
+- **By hand (no network, or no published bot):** download the release (`git clone --depth 1 --branch v3 https://github.com/kaotypr/openbot-server-starter-kit.git`, or the "Source code" archive of release `v3`), copy the folder to `Shared/server-starter-kit/` and follow the fallback in `bootstrap.md`.
 
 ## How it works on a new server
 
-1. The user adds the published bot, sets its account and model, turns on new chats and says "Set up this server" (`bootstrap.md`). Step 0 checks `references/` against the manifest in SKILL.md (31 files) and downloads release `v2` if any are missing.
+1. The user adds the published bot, sets its account and model, turns on new chats and says "Set up this server" (`bootstrap.md`). Step 0 checks `references/` against the manifest in SKILL.md (31 files) and downloads release `v3` if any are missing.
 2. Setup writes `Shared/openbot-conventions/` (AGENTS.md, CHANGELOG.md, REGISTRY.md, FEATURES.md) and `Shared/research/` (playbooks, evals, team-design.md), creates the three bots with explicit accounts, models and folders, installs the lead's skills, creates the two weekly routines (drift check on Bot Reviewer, feature check on Bot Conventions Lead), and writes the registry with Server Starter Kit as "installer, retired".
 3. Handover: the lead takes over and saves the feature baseline (`features-inventory.md`), Bot Reviewer gives the setup PASS, and the user is told to talk to Bot Conventions Lead from then on. The user may delete Server Starter Kit or keep it for "re-check setup" and "repair setup".
 4. Later, ask Bot Conventions Lead for any new bot, for feature help, or for setup help. Say "OpenBot updated" to it after each update.
@@ -47,6 +47,6 @@ OpenBot exposes no update event that a bot can wait on (no setting, webhook or w
 ## Changing the kit
 
 1. Edit the files here. If files under `skills/server-setup/references/` were added or removed, update the manifest in step 0 of `SKILL.md` (`find skills/server-setup/references -type f | wc -l` and per folder).
-2. Pick the next tag (now `v2`; next `v3`, …) and replace every current tag in `skills/server-setup/SKILL.md`, this README, `bootstrap.md` and `bot-spec.md` with it (`grep -rn 'v2' --include=*.md .`). Never move or reuse a published tag: running setups download by tag, so a moved tag would change them mid-setup.
-3. Push to `main`, then tag that commit and push the tag (`git tag v2 && git push origin v2`). Check: `curl -fsI https://codeload.github.com/kaotypr/openbot-server-starter-kit/tar.gz/refs/tags/v2` returns 200.
+2. Pick the next tag (now `v3`; next `v4`, …) and replace every current tag in `skills/server-setup/SKILL.md`, this README, `bootstrap.md` and `bot-spec.md` with it (`grep -rn 'v3' --include=*.md .`). Never move or reuse a published tag: running setups download by tag, so a moved tag would change them mid-setup.
+3. Push to `main`, then tag that commit and push the tag (`git tag v4 && git push origin v4`). Check: `curl -fsI https://codeload.github.com/kaotypr/openbot-server-starter-kit/tar.gz/refs/tags/v4` returns 200.
 4. Re-register `server-setup` on the source bot (`openbot.revise_skill` or `create_skill`) and publish again. A server set up from an older tag keeps it; it updates only when its installer gets the newer SKILL.md. The source bot carries only `server-setup`. Changes to the rules on a running server go through that server's Bot Conventions Lead, with the user's yes and a CHANGELOG line.
